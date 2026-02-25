@@ -12,6 +12,19 @@
     <string name="error_empty_password">Password is required</string>
     <string name="error_password_short">Password must be at least 6 characters</string>
     <string name="error_login_failed">Login failed. Please check your credentials.</string>
+    <string name="link_to_signup">Don\'t have an account? Sign Up</string>
+
+    <!-- Sign Up -->
+    <string name="signup_title">Create Account</string>
+    <string name="signup_subtitle">Join the emergency response network</string>
+    <string name="hint_username">Full name</string>
+    <string name="btn_signup">Create Account</string>
+    <string name="link_to_login">Already have an account? Sign In</string>
+    <string name="error_empty_username">Name is required</string>
+    <string name="error_username_short">Name must be at least 2 characters</string>
+    <string name="error_passwords_mismatch">Passwords do not match</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="error_registration_failed">Registration failed. Please try again.</string>
 
     <!-- Dashboard -->
     <string name="dashboard_title">All Reports</string>
