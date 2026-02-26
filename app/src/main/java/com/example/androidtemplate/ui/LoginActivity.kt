@@ -40,6 +40,10 @@ class LoginActivity : AppCompatActivity() {
                 authViewModel.loginWithEmail(email, password)
             }
         }
+
+        binding.tvSignupLink.setOnClickListener {
+            startActivity(Intent(this, SignUpActivity::class.java))
+        }
     }
 
     private fun validateInput(email: String, password: String): Boolean {
