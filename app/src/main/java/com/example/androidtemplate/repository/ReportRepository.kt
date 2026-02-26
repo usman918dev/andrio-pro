@@ -32,8 +32,22 @@ class ReportRepository {
                     return@addSnapshotListener
                 }
                 if (snapshot != null) {
-                    val reports = snapshot.toObjects(DisasterReport::class.java)
-                    trySend(Result.success(reports))
+                    try {
+                        val reports = snapshot.documents.mapNotNull { doc ->
+                            DisasterReport(
+                                id = doc.id,
+                                userId = doc.getString("userId") ?: "",
+                                disasterType = doc.getString("disasterType") ?: "",
+                                description = doc.getString("description") ?: "",
+                                latitude = doc.getDouble("latitude") ?: 0.0,
+                                longitude = doc.getDouble("longitude") ?: 0.0,
+                                timestamp = doc.getLong("timestamp") ?: 0L
+                            )
+                        }
+                        trySend(Result.success(reports))
+                    } catch (e: Exception) {
+                        trySend(Result.failure(e))
+                    }
                 }
             }
         awaitClose { listener.remove() }
