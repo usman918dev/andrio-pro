@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.androidtemplate.model.DisasterReport
 import com.example.androidtemplate.repository.AuthRepository
 import com.example.androidtemplate.repository.ReportRepository
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
@@ -30,6 +31,8 @@ class ReportViewModel : ViewModel() {
 
     private val _loadingReports = MutableLiveData<Boolean>(false)
     val loadingReports: LiveData<Boolean> get() = _loadingReports
+
+    private var reportsJob: Job? = null
 
     fun submitReport(
         disasterType: String,
@@ -67,13 +70,14 @@ class ReportViewModel : ViewModel() {
     }
 
     fun loadAllReports() {
+        reportsJob?.cancel()
         _loadingReports.value = true
-        viewModelScope.launch {
+        reportsJob = viewModelScope.launch {
             reportRepository.getAllReports().collect { result ->
                 _loadingReports.value = false
                 result.onSuccess { reportList ->
                     _reports.value = reportList
-                }.onFailure { exception ->
+                }.onFailure {
                     _reports.value = emptyList()
                 }
             }

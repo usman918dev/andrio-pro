@@ -29,10 +29,6 @@ class DashboardActivity : AppCompatActivity() {
         setupRecyclerView()
         setupClickListeners()
         observeReports()
-    }
-
-    override fun onResume() {
-        super.onResume()
         reportViewModel.loadAllReports()
     }
 
